@@ -1,8 +1,0 @@
-<img src="https://github.com/surisoft-io/capi-lb/assets/12775411/01a43d8b-adec-48e6-9839-72e0c2b53d69" alt="drawing" width="150"/>
-
-### Welcome to CAPI documentation.
-##### You can explore the available documentation by clicking the links below.
-
-* [Configuration](https://github.com/surisoft-io/capi-lb/wiki/Configuration)
-* [Authentication](https://github.com/surisoft-io/capi-lb/wiki/Authentication)
-* [Route Mechanism](https://github.com/surisoft-io/capi-lb/wiki/Route-Mechanism)
