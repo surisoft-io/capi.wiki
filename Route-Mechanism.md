@@ -1,23 +1,23 @@
 # How CAPI create Routes?
 
 ## Rest Definition:
-```
+```java
 rest().get(routeUtils.buildFrom(api)
     + Constants.MATCH_ON_URI_PREFIX
     + api.isMatchOnUriPrefix());
 ```
 ## Direct Definition
-```
+```java
 routeDefinition = from(Constants.CAMEL_DIRECT + routeId);
 ```
 #### If CAPI is running behind a reverse proxy:
-```
+```java
 routeDefinition
     .setHeader(Constants.X_FORWARDED_HOST, constant(reverseProxyHost));
     .setHeader(Constants.X_FORWARDED_PREFIX, constant(capiContext + api.getContext()));
 ```
 #### Exception Handling
-```
+```java
 routeDefinition
     .onException(Exception.class)
     .handled(true)
@@ -38,7 +38,7 @@ routeDefinition
     .end();
 ```
 #### Build a producer endpoint with Load Balancer and Failover support
-```
+```java
 if(api.isFailoverEnabled()) {
     routeDefinition
         .process(metricsProcessor)
@@ -52,7 +52,7 @@ if(api.isFailoverEnabled()) {
 }
 ```
 #### Build a producer endpoint with Sticky session support (Please see CAPI implementation)
-```
+```java
 if(api.isStickySession()) {
     routeDefinition
         .process(metricsProcessor)
@@ -65,7 +65,7 @@ if(api.isStickySession()) {
 }
 ```
 #### Build a producer endpoint with Tenant aware support (Please see CAPI implementation)
-```
+```java
 if(api.isTenantAware()) {
     routeDefinition
         .process(metricsProcessor)
@@ -78,7 +78,7 @@ if(api.isTenantAware()) {
 }
 ```
 #### Build a default producer endpoint
-```
+```java
 routeDefinition
     .process(metricsProcessor)
     .to(routeUtils.buildEndpoints(api))
@@ -88,7 +88,7 @@ routeDefinition
     .routeId(routeId);
 ```
 #### All routes are enabled with metrics. Zipkin is optional (if enabled in the configuration)
-```
+```java
 routeUtils.registerMetric(routeId);
     api.setRouteId(routeId);
     routeUtils.registerTracer(api);
