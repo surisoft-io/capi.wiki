@@ -5,4 +5,4 @@
 
 * [Configuration](https://github.com/surisoft-io/capi-lb/wiki/Configuration)
 * [Authentication](https://github.com/surisoft-io/capi-lb/wiki/Authentication)
-* [Route Mechanism](https://github.com/surisoft-io/capi-lb/files/12061928/Routes.md)
+* [Route Mechanism](https://github.com/surisoft-io/capi-lb/wiki/Route-Mechanism)
