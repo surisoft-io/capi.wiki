@@ -1,7 +1,7 @@
 # How CAPI protect Routes?
 
 ### How to enable?
-```
+```yaml
 oidc:
   provider:
     enabled: true
@@ -15,7 +15,7 @@ oidc:
 * Subscribes to an API (by create a dedicated role with the API ID and adding the role to the created client)
 
 ## If enabled, CAPI protects the routes using a processor.
-```
+```java
 if(authorizationHeader != null) {
     try {
         JWTClaimsSet jwtClaimsSet = httpUtils.authorizeRequest(authorizationHeader);
@@ -35,7 +35,7 @@ if(authorizationHeader != null) {
 * Be signed by the Keycloak realm configured.
 
 #### If the token is valid, CAPI will check for the roles
-```
+```java
 Map<String, Object> claimSetMap = jwtClaimsSet.getJSONObjectClaim(OIDCConstants.REALMS_CLAIM);
 if(claimSetMap != null && claimSetMap.containsKey(OIDCConstants.ROLES_CLAIM)) {
     List<String> roleList = (List<String>) claimSetMap.get(OIDCConstants.ROLES_CLAIM);
