@@ -4,5 +4,5 @@
 ##### You can explore the available documentation by clicking the links below.
 
 * [Configuration](https://github.com/surisoft-io/capi-lb/wiki/Configuration)
-* [Authentication](https://github.com/surisoft-io/capi-lb/files/12061927/Auth.md)
+* [Authentication](https://github.com/surisoft-io/capi-lb/wiki/Authentication.md)
 * [Route Mechanism](https://github.com/surisoft-io/capi-lb/files/12061928/Routes.md)
