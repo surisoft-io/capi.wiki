@@ -25,6 +25,8 @@ Make sure to include the following dependencies in your project:
 
 Now that Consul is enabled, you will need to tell Consul about your service, using your application file:
 ```yaml
+server
+  port: 8080
 spring:
   application:
     name: dummy
@@ -44,4 +46,14 @@ spring:
           group: dev
         health-check-url: http://localhost:${server.port}/actuator/health
 ```
+As soon your service is running, will self register on Consul, and it should now be visible by CAPI.
+
+If CAPI is running with the default configuration on your localhost, you should now be able to call your service using CAPI, like this:
+```
+curl http://localhost:8380/capi/dummy/dev/actuator/health
+```
+If you then scale up your service by having another instance running on 8081, that instance will also self register on Consul and it will be added as a new node in the "dummy" service. CAPI will then detect this change and add the new node to the routing mechanism. 
+
+After you will be able to observe CAPI load balancing between your 2 nodes.
+
 
