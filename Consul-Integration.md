@@ -22,3 +22,26 @@ Make sure to include the following dependencies in your project:
   <version>4.0.2</version>
 </dependency>
 ```
+
+Now that Consul is enabled, you will need to tell Consul about your service, using your application file:
+```yaml
+spring:
+  application:
+    name: dummy
+  cloud:
+    consul:
+      enabled: true
+      port: 8500
+      host: http://localhost
+      discovery:
+        instance-id: dummy-localhost-${server.port}
+        instance-group: dev
+        scheme: http
+        hostname: localhost
+        port: ${server.port}
+        tags: Owner=Your name, emailid=mail@domain.com
+        metadata:
+          group: dev
+        health-check-url: http://localhost:${server.port}/actuator/health
+```
+
