@@ -3,7 +3,7 @@
 ### How to enable?
 ```yaml
 oidc:
-  cookieName: X-CAPI-Authorization ```(optional)```
+  cookieName: X-CAPI-Authorization (optional)
   provider:
     enabled: true
     host: http://localhost:8080
@@ -11,6 +11,11 @@ oidc:
     clientId: <client_id>
     clientSecret: <capi_secret>
 ```
+### CAPI supports 2 ways of authorizing a Client (Consumer Key).
+* Using a role for the Service being called. (i.e. to call /capi/customers/prod/ you need the role customers:prod)
+It is important to understand that if you Client needs to call many Services (one role per service), your token maybe bigger than the max size supported by any server in the network. (i.e. http://nginx.org/en/docs/http/ngx_http_core_module.html#large_client_header_buffers)
+* To prevent a token from growing you can instead add a group, and deploy a service with the group declared. 
+
 ### CAPI integrates with Keycloak and exposes 2 endpoints in the manager console to create Clients and Roles
 * Creates a Client directly on Keycloak
 * Subscribes to an API (by create a dedicated role with the API ID and adding the role to the created client)
