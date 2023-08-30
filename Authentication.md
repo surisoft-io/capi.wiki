@@ -3,6 +3,7 @@
 ### How to enable?
 ```yaml
 oidc:
+  cookieName: X-CAPI-Authorization ```(optional)```
   provider:
     enabled: true
     host: http://localhost:8080
