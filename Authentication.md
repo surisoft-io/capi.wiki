@@ -1,54 +1,68 @@
-# How CAPI protect Routes?
-
-### How to enable?
+## Authorization (REST and Websocket)
+There are 2 ways to work with Authorization on CAPI.
+* You have control on your oauth2 provider, and you are able to manage your token claims, so they can be interpreted by CAPI. In this case you only need to provide CAPI with the Public Keys endpoint of your oauth2 provider using the property `oidc.provider.keys`.
 ```yaml
+#example
 oidc:
-  cookieName: X-CAPI-Authorization (optional)
   provider:
     enabled: true
+    keys: http://localhost:8080/realms/master/protocol/openid-connect/certs
+```
+* Use Keycloak! In this case, CAPI provides manager endpoints (see `Manager API`) to create roles and groups directly on Keycloak. In this case you need the following properties:
+```yaml
+oidc:
+  provider:
+    enabled: true
+    keys: http://localhost:8080/realms/master/protocol/openid-connect/certs
     host: http://localhost:8080
-    realm: /realms/capi
-    clientId: <client_id>
-    clientSecret: <capi_secret>
+    realm: /realms/your-realm
+    clientId: <a client with realm management permissions>
+    clientSecret: <the secret used by CAPI to authenticate to Keycloak>
 ```
-### CAPI supports 2 ways of authorizing a Client (Consumer Key).
-* Using a role for the Service being called. (i.e. to call /capi/customers/prod/ you need the role customers:prod)
-It is important to understand that if you Client needs to call many Services (one role per service), your token maybe bigger than the max size supported by any server in the network. (i.e. http://nginx.org/en/docs/http/ngx_http_core_module.html#large_client_header_buffers)
-* To prevent a token from growing you can instead add a group, and deploy a service with the group declared. 
+### After having Authorization enabled, and if your service is protected (See `Protect your API`), CAPI will only route traffic to your service if the following conditions are met:
+* The token was signed by the oauth2 provider configured: `oidc.provider.keys`.
+* The token is not expired.
+* The token azp (authorized party) has a role with the same as your service.
 
-### CAPI integrates with Keycloak and exposes 2 endpoints in the manager console to create Clients and Roles
-* Creates a Client directly on Keycloak
-* Subscribes to an API (by create a dedicated role with the API ID and adding the role to the created client)
+Example for a service called `test-service`, available on `/capi/test-service/dev`:
 
-## If enabled, CAPI protects the routes using a processor.
-```java
-if(authorizationHeader != null) {
-    try {
-        JWTClaimsSet jwtClaimsSet = httpUtils.authorizeRequest(authorizationHeader);
-        if(!isApiSubscribed(jwtClaimsSet, contextToRole(contextPath))) {
-            sendException(exchange, "Not subscribed");
-        }
-    } catch (AuthorizationException | BadJOSEException | ParseException | JOSEException | IOException e) {
-        log.error(e.getMessage());
-        sendException(exchange, e.getMessage());
-    }
-} else {
-    sendException(exchange, "No authorization header provided");
+```json
+{
+  "exp": 1695021769,
+  "iat": 1695021709,
+  "iss": "http://localhost:8080/realms/master",
+  "azp": "example-client",
+  "realm_access": {
+    "roles": [
+      "test-service:dev",
+      "default-roles-master",
+      "offline_access",
+      "uma_authorization"
+    ]
+  },
+  "client_id": "example-client"
 }
 ```
-#### For a JWT to be valid it needs to:
-* Be valid (not expired)
-* Be signed by the Keycloak realm configured.
-
-#### If the token is valid, CAPI will check for the roles
-```java
-Map<String, Object> claimSetMap = jwtClaimsSet.getJSONObjectClaim(OIDCConstants.REALMS_CLAIM);
-if(claimSetMap != null && claimSetMap.containsKey(OIDCConstants.ROLES_CLAIM)) {
-    List<String> roleList = (List<String>) claimSetMap.get(OIDCConstants.ROLES_CLAIM);
-    for(String claimRole : roleList) {
-        if(claimRole.equals(role)) {
-            return true;
-        }
-    }
+* If the third step fails, CAPI will check if the claim `subscription` is present and if so, if any group in the subscription list matches the subscriptions-groups of your service. `see Api.subscription-groups`
+Example for a subscription group called `webapp1`:
+```json
+{
+  "exp": 1695022079,
+  "iat": 1695022019,
+  "iss": "http://localhost:8080/realms/master",
+  "azp": "example-client",
+  "subscriptions": [
+    "/webapp1"
+  ],
+  "client_id": "example-client"
 }
 ```
+
+## Protect your API (REST and Websocket)
+If you want CAPI to perform authorization before routing the traffic to your API, you will have to do the following:
+* Enable Authorization (See `Authorization`)
+* Declare your API as protected (`Api.secured`) (This is performed during route creation) (See `How to declare your API to CAPI`)
+* When you declare your API, you can specify a list of groups (subscriptions) allowed to consume your api. (`Api.subscriptionGroup`)
+
+
+

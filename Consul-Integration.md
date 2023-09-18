@@ -56,4 +56,31 @@ If you then scale up your service by having another instance running on 8081, th
 
 After you will be able to observe CAPI load balancing between your 2 nodes.
 
+### Important Metadata info for CAPI
 
+CAPI will always check the Consul's metadata `metadata:` to figure out how to deploy a service.
+
+The only mandatory field in the metadata is the group (`group`). CAPI will use this field to determine your context.
+
+Example for a service called `test-service`:
+
+```yaml
+metadata:
+  group: prod
+```
+If this example your service will be exposed on `/capi/test-service/prod/`.
+
+Here are optional metadata info that your service can send to Consul.
+
+* `schema`: If your service is exposed on HTTPS, declare this field as: *https*. (Default: HTTP)
+* `secured`: If you want CAPI to protect your service (See `Authentication`, declare this field with *true*) (Default: false)
+* `subscription-group`: If CAPI is proctecting your service, you may want to declare which subscribers are allowed to consume your service.
+Example:
+```yaml
+metadata:
+  secured: true
+  subscription-group: webapp1, webapp2
+```
+In this example only JWT tokens with one of `webapp1` or `webapp2` in the subscription claim will be able to consume your service.
+
+* `type`: If your service is a *Websocket*, declare this field as *websocket*, and CAPI will make your websocket available. (See `Websocket Support`).
