@@ -84,3 +84,11 @@ metadata:
 In this example only JWT tokens with one of `webapp1` or `webapp2` in the subscription claim will be able to consume your service.
 
 * `type`: If your service is a *Websocket*, declare this field as *websocket*, and CAPI will make your websocket available. (See `Websocket Support`).
+
+* `keep-group`: By default, CAPI will not forward any headers related with CAPI itself, but if you need your service to know the context where your service is exposed, you can use this metadata property for CAPI to send the information on a header.
+Example: Service `/capi/test-service/production`:
+```yaml
+metadata:
+  keep-group: true
+```
+CAPI will forward the request to your service, with an extra-header: `capi-group: /test-service/production``
