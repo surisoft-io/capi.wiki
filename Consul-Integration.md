@@ -91,7 +91,8 @@ Example: Service `/capi/test-service/production`:
 metadata:
   keep-group: true
 ```
-CAPI will forward the request to your service, with an extra-header: `capi-group: /test-service/production`.
+CAPI will forward the request to your service, with an extra-header: 
+`capi-group: /test-service/production`.
 
 
 
