@@ -93,6 +93,16 @@ metadata:
 ```
 CAPI will forward the request to your service, with an extra-header: 
 `capi-group: /test-service/production`.
+ 
+ * `root-context`: By default, CAPI will forward all the requests to the root context of your service. If your service is listening on a specific context you need to provide this metadata info to CAPI.
+ Example: If your service is listening on: `http://some-node:8080/my-context`.
+ ```yaml
+ metadata:
+  root-context: /my-context
+ ```
+ Every request to CAPI on `/capi/test-service/production/getCustomer?ID=1` will be forwarded to `http://some-node:8080/my-context/getCustomer?ID=1`
+
+ 
 
 
 
