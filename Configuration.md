@@ -5,15 +5,10 @@
 server:
   port: 8380
 ```
-#### CAPI needs Hazelcast for distributed cache. If runnng on Kubernetes, you will need to tell CAPI.
+#### Traces integration is optional, so if you need, make sure to enable it. (Tested with Zipkin and Open Telemetry Collector).
 ```yaml
 capi:
-  kubernetes: true
-```
-#### Zipkin integration is optional, so if you need, make sure to enable it.
-```yaml
-capi:
- zipkin:
+ traces:
    enabled: true
    endpoint: http://localhost:9411/api/v2/spans
 ```
