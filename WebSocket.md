@@ -39,6 +39,6 @@ this.websocket.onopen = (event: any) => {
 #### For authentication CAPI supports the standard Authorization header, or a query parameter with the key `access_token`.
 *Important info* about Authorization: CAPI actively supports Keycloak as an oauth2 provider, but you should still be able to use any oauth2 compliant provider. See `Authorization` section to know how CAPI authorizes a request.
 
-#### For CAPI to know that your API is a Websocket, please set `Api.websocket` to true.
-(See `How to declare your API to CAPI`)
+#### For CAPI to know that your API is a Websocket, please set `Service.serviceMeta.type` to `websocket`.
+(See `Consul Integration`)
 

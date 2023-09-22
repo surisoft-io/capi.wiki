@@ -12,7 +12,7 @@ capi:
    enabled: true
    endpoint: http://localhost:9411/api/v2/spans
 ```
-#### CAPI can discover your API's/Routes using Consul, this is actually the fastest way to run CAPI without any persistence support. (in this example, CAPI will check for new/changes on Consul every 5 seconds)
+#### CAPI can discover your Services's/Routes using Consul. (in this example, CAPI will check for new/changes on Consul every 5 seconds)
 ```yaml
 capi:
  consul:
@@ -40,20 +40,4 @@ capi:
     security:
       enabled: true
       issuer: <your OIDC provider JWK endpoint>
-```
-### By default, no database is needed for CAPI, but if you want to manually register new API's/Route, you can enable and choose between H2, MySQL and Postgres. First enable persistence:
-```yaml
-  persistence:
-    enabled: true
-  db:
-    discovery:
-      timer:
-        interval: 20
-```
-Then, configure your database
-```yaml
-  datasource:
-    url: jdbc:mysql://localhost:3306/capi
-    username: <your username>
-    password: <your password>
 ```
