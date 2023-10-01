@@ -41,3 +41,11 @@ capi:
       enabled: true
       issuer: <your OIDC provider JWK endpoint>
 ```
+#### CAPI ignores OPTIONS calls by default. If you want CAPI to manage CORS, please enable it:
+```yaml
+capi:
+  gateway:
+    cors:
+      management:
+        enabled: true
+```
