@@ -102,7 +102,7 @@ CAPI will forward the request to your service, with an extra-header:
  ```
  Every request to CAPI on `/capi/test-service/production/getCustomer?ID=1` will be forwarded to `http://some-node:8080/my-context/getCustomer?ID=1`
 
- `allowed-origins`: If you started CAPI with CORS Support (See `Configuration`), you can define which origins are allowed to consume your service.
+ * `allowed-origins`: If you started CAPI with CORS Support (See `Configuration`), you can define which origins are allowed to consume your service.
  Example:
  ```yaml
  metadata:
