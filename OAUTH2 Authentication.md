@@ -1,4 +1,4 @@
-## Authorization (REST and Websocket)
+## OAUTH2 Authorization (REST and Websocket)
 There are 2 ways to work with Authorization on CAPI.
 * You have control on your oauth2 provider, and you are able to manage your token claims, so they can be interpreted by CAPI. In this case you only need to provide CAPI with the Public Keys endpoint of your oauth2 provider using the property `oauth2.provider.keys`.
 ```yaml
