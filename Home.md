@@ -1,1 +1,1 @@
-Welcome to the capi-lb wiki!
+Welcome to the CAPI wiki!
